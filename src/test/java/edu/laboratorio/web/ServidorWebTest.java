@@ -72,4 +72,11 @@ public class ServidorWebTest {
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
         assertEquals(405, CLIENTE.send(req, HttpResponse.BodyHandlers.ofString()).statusCode());
     }
+
+    @Test
+    void parametroNSeExtraeDeLaConsulta() {
+        assertEquals("5", ServidorWeb.parametroN("a=1&n=5"));
+        assertNull(ServidorWeb.parametroN("a=1"));
+        assertNull(ServidorWeb.parametroN(null));
+    }
 }
