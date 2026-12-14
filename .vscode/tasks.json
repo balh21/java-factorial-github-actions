@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Maven: pruebas", "type": "shell", "command": "mvn -B clean test", "group": "test" },
+    { "label": "Maven: empaquetar", "type": "shell", "command": "mvn -B clean package", "group": "build" },
+    { "label": "Docker: construir imagen", "type": "shell", "command": "docker build -t factorial-web:local .", "group": "build" },
+    { "label": "Docker: ejecutar (puerto 8080)", "type": "shell", "command": "docker run --rm -p 8080:8080 --name factorial-web factorial-web:local" }
+  ]
+}
