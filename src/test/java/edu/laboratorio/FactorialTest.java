@@ -33,4 +33,22 @@ public class FactorialTest {
     void pruebaNumeroNegativo() {
         assertThrows(IllegalArgumentException.class, () -> Factorial.calcular(-3));
     }
+
+    @Test
+    void pruebaLimiteSuperiorValidoEsVeinte() {
+        // Objetivo: 20! es el mayor factorial exacto en long
+        assertEquals(2432902008176640000L, Factorial.calcular(20));
+    }
+
+    @Test
+    void pruebaLimiteSuperiorMasUnoLanzaExcepcion() {
+        // Objetivo: 21! desborda long y debe rechazarse
+        assertThrows(IllegalArgumentException.class, () -> Factorial.calcular(21));
+    }
+
+    @Test
+    void pruebaMensajeDeErrorEsClaro() {
+        var e = assertThrows(IllegalArgumentException.class, () -> Factorial.calcular(-1));
+        assertTrue(e.getMessage().contains("entre 0 y 20"));
+    }
 }

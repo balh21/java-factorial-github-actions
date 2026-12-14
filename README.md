@@ -42,8 +42,8 @@ Salida esperada: `Factorial de 5 = 120`.
 mvn test
 ```
 
-Salida esperada: `Tests run: 6, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
-Las pruebas revisan `0!`, `1!`, `3!`, `5!`, `7!` y rechazo del número negativo.
+Salida esperada: `Tests run: 22, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
+Las pruebas revisan casos base, límites (0, 20 y 21), entradas inválidas de la API y el servidor HTTP real.
 
 ## Paso 4. Publicar en GitHub
 Crear un repositorio público o privado **vacío** llamado `java-factorial-github-actions`.
@@ -116,3 +116,9 @@ Comprobar de nuevo en Actions: se espera una ejecución verde.
 ## Nota de verificación
 El programa principal puede compilarse con `javac` sin Maven; las pruebas JUnit requieren las dependencias Maven.
 El resultado exacto de GitHub Actions solo se confirma después de publicar el repositorio y ejecutar el workflow.
+
+## Aplicación web, Docker y documentación (Evaluación Final)
+- Servidor web con API: `mvn clean package` y `java -jar target/app.jar` → http://localhost:8080
+- Imagen Docker: `docker build -t factorial-web .` y `docker run --rm -p 8080:8080 factorial-web`
+- Guía completa de Docker: [docs/GUIA_DOCKER.md](docs/GUIA_DOCKER.md)
+- Flujo de ramas: `main` (estable, dispara CD) ← `develop` (integración, dispara CI) ← `feature/*`

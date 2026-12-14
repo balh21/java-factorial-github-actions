@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Servidor web (ServidorWeb)",
+      "request": "launch",
+      "mainClass": "edu.laboratorio.web.ServidorWeb",
+      "env": { "PORT": "8080" }
+    },
+    {
+      "type": "java",
+      "name": "Factorial (consola)",
+      "request": "launch",
+      "mainClass": "edu.laboratorio.Factorial"
+    }
+  ]
+}
