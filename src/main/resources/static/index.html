@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de factorial</title>
+<style>body{font-family:Arial,sans-serif;max-width:480px;margin:3rem auto;padding:0 1rem}
+form{display:flex;gap:.5rem}input{flex:1;padding:.5rem;font-size:1rem}button{padding:.5rem 1rem}
+#r{margin-top:1rem;font-size:1.2rem}.e{color:#b00020}</style></head>
+<body><h1>Calculadora de factorial</h1>
+<p>Ingrese un entero entre 0 y 20.</p>
+<form id="f"><input id="n" type="number" min="0" max="20" value="5" aria-label="Número"><button id="btn">Calcular</button></form>
+<p id="r" role="status"></p>
+<script>
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const n = document.getElementById('n').value;
+  const r = document.getElementById('r');
+  const resp = await fetch('/api/factorial?n=' + encodeURIComponent(n));
+  const d = await resp.json();
+  r.className = resp.ok ? '' : 'e';
+  r.textContent = resp.ok ? n + '! = ' + d.factorial : d.error;
+});
+</script></body></html>
